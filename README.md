@@ -3,7 +3,7 @@
 ### A Sweet Experience for Every Celebration ❤️
 
 ## 🌐 Live Website
-**Visit Website:** [SweHamperzz – Live Demo](https://subbulaxmikandaswamy.github.io/SweHamperzz/index.html)
+**Visit Website:** [SweHamperzz – Live Demo](https://subbulaxmikandaswamy.github.io/SweHamperzz/)
 
 ---
 
