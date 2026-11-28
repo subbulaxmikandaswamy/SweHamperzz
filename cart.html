@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - SweHamperzz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 p-6">
+
+<!-- NAVBAR -->
+<header class="bg-white shadow-md sticky top-0 z-50 mb-6">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="logo..jpeg" alt="SweHamperzz Logo" class="w-10 h-10 object-contain">
+      <h1 class="text-2xl font-bold text-black cursor-pointer">SweHamperzz</h1>
+    </a>
+    <a href="cart.html" class="relative text-2xl">🛒
+      <span id="cart-count" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+    </a>
+  </div>
+</header>
+
+<h1 class="text-2xl font-bold mb-4">Your Cart</h1>
+
+<!-- CART ITEMS -->
+<div id="cart-items"></div>
+
+<!-- TOTAL -->
+<h2 id="total" class="text-xl font-bold mt-4"></h2>
+
+<!-- PROCEED BUTTON -->
+<button onclick="proceedToCheckout()"
+  class="mt-4 bg-green-500 text-white px-6 py-2 rounded">
+  Proceed to Checkout
+</button>
+
+<script>
+// ===== LOAD CART =====
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ===== UPDATE CART COUNT =====
+function updateCartCount(){
+  let totalQty = 0;
+  cart.forEach(item => totalQty += item.qty || 1);
+  document.getElementById("cart-count").textContent = totalQty;
+}
+
+// ===== DISPLAY CART =====
+function updateCart(){
+  const container = document.getElementById("cart-items");
+  const totalEl = document.getElementById("total");
+
+  container.innerHTML = "";
+  if(cart.length === 0){
+    container.innerHTML = "<p class='text-red-500 font-bold'>Your cart is empty</p>";
+    totalEl.innerText = "";
+    return;
+  }
+
+  let total = 0;
+  cart.forEach((item, i)=>{
+    total += item.price * (item.qty || 1);
+    container.innerHTML += `
+      <div class="bg-white p-4 mb-2 rounded shadow flex items-center gap-4">
+        <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+        <div class="flex-1">
+          <p class="font-semibold">${item.name}</p>
+          <p>Quantity: ${item.qty || 1}</p>
+          <p class="font-bold">₹${item.price * (item.qty || 1)}</p>
+        </div>
+        <button onclick="removeItem(${i})" class="text-red-500 px-2 py-1 rounded hover:bg-red-100">Remove</button>
+      </div>
+    `;
+  });
+  totalEl.innerText = "Total: ₹" + total;
+}
+
+// ===== REMOVE ITEM =====
+function removeItem(index){
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+  updateCartCount();
+}
+
+// ===== PROCEED TO CHECKOUT =====
+function proceedToCheckout(){
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+  window.location.href = "checkout.html";
+}
+
+// ===== INITIAL =====
+updateCart();
+updateCartCount();
+</script>
+
+</body>
+</html>

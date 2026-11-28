@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SweHamperzz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-pink-400 to-white">
+
+<!-- NAVBAR -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+
+    <!-- Logo + Title clickable -->
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="logo..jpeg" alt="SweHamperzz Logo" class="w-10 h-10 object-contain">
+      <h1 class="text-2xl font-bold text-black cursor-pointer">SweHamperzz</h1>
+    </a>
+
+    <!-- Menu -->
+    <nav class="space-x-4 hidden md:flex items-center">
+      <a href="index.html" class="font-semibold text-pink-500 hover:text-pink-700">Home</a>
+      <a href="index.html" class="font-semibold text-pink-500 hover:text-pink-700">Shop</a>
+    </nav>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-4">
+      <a href="tel:+919999999999" class="hover:text-pink-500">
+        <i data-feather="phone"></i>
+      </a>
+
+      <!-- NAVBAR CART -->
+<a href="cart.html" class="relative text-2xl">
+  🛒
+  <span id="cart-count"
+        class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full">
+    0
+  </span>
+</a>
+      <button onclick="window.location.href='category.html'"
+class="bg-black text-white px-4 py-2 rounded-xl hover:bg-gray-800">
+  Order Now
+</button>
+      <a href="login.html" class="bg-pink-400 text-white px-4 py-2 rounded-xl hover:bg-pink-500">
+        Login
+      </a>
+    </div>
+  </div>
+</header>
+
+<script src="https://unpkg.com/feather-icons"></script>
+<script>feather.replace();</script>
+
+<!-- HERO -->
+<section class="relative h-[450px] flex items-center justify-center text-center text-white">
+  <img src="bannerr.jpeg" class="absolute w-full h-full object-cover">
+</section>
+
+<!-- CATEGORIES -->
+<section class="max-w-7xl mx-auto py-12 px-4">
+  <h3 class="text-2xl font-bold mb-6">Shop By Category</h3>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Unique-hampers'">
+      <img src="birth.jpeg" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Unique Hampers</p>
+    </div>
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Personalized-hamper'">
+      <img src="hamper.jpeg" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Personalized Hampers</p>
+    </div>
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Cakes'">
+      <img src="cakes.jpeg" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Cakes</p>
+    </div>
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Desserts'">
+      <img src="choco.png" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Desserts</p>
+    </div>
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Flower-bouquets'">
+      <img src="bouquet.webp" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Bouquets</p>
+    </div>
+
+    <div class="bg-pink-200 p-4 rounded-xl shadow hover:scale-105 transition cursor-pointer"
+         onclick="window.location.href='category.html?type=Balloon-hampers'">
+      <img src="ball.jpeg" class="w-full h-48 object-cover rounded-lg" />
+      <p class="text-center font-semibold mt-2">Balloon Hampers</p>
+    </div>  
+
+  </div>
+</section>
+
+<!-- POPULAR PRODUCTS -->
+<section class="max-w-7xl mx-auto py-12 px-4">
+  <h3 class="text-2xl font-bold mb-6">Popular Products</h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+    <!--Remote Car Hamper -->
+    <div class="bg-pink-200 rounded-xl shadow p-4">
+      <img src="images/car.jpeg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Remote Car Hamper" />
+      <h4 class="font-semibold">Remote Car Hamper</h4>
+      <p class="text-black font-bold">₹1699</p>
+      <button onclick="addToCart('Remote Car Hamper', 1699, 'images/car.jpeg')"
+              class="mt-3 w-full bg-pink-400 text-white py-2 rounded-lg hover:bg-pink-500">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Luxury Hamper -->
+    <div class="bg-pink-200 rounded-xl shadow p-4">
+      <img src="images/phone.jpeg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Luxury Hamper" />
+      <h4 class="font-semibold">Luxury Hamper</h4>
+      <p class="text-black font-bold">₹1299</p>
+      <button onclick="addToCart('Luxury Hamper', 1299, 'images/phone.jpeg')"
+              class="mt-3 w-full bg-pink-400 text-white py-2 rounded-lg hover:bg-pink-500">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Rose Cake -->
+    <div class="bg-pink-200 rounded-xl shadow p-4">
+      <img src="images/rose.jpeg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Rose Cake" />
+      <h4 class="font-semibold">Rose Cake</h4>
+      <p class="text-black font-bold">₹999</p>
+      <button onclick="addToCart('Rose Cake', 999, 'images/rose.jpeg')"
+              class="mt-3 w-full bg-pink-400 text-white py-2 rounded-lg hover:bg-pink-500">
+        Add to Cart
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/917900171970?text=Hello%20SweHamperzz!"
+   target="_blank"
+   class="fixed bottom-5 right-5 w-14 h-14 rounded-full shadow-lg hover:scale-110 transition flex items-center justify-center bg-green-500">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+       alt="WhatsApp"
+       class="w-8 h-8"/>
+</a>
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center py-6 mt-10">
+  <p>© 2026 SweHamperzz | Made with ❤️</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/feather-icons"></script>
+<script>
+  feather.replace();
+</script>
+
+<script src="cart.js"></script>
+<script>
+function addToCart(name, price){
+  alert(`Added ${name} - ₹${price} to cart!`);
+  // Here you can link with your actual cart.js logic
+}
+</script>
+<script>
+// ===== Update Cart Count in Navbar =====
+function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+  const cartCountEl = document.getElementById("cart-count");
+  if(cartCountEl){
+    cartCountEl.textContent = totalQty;
+  }
+}
+
+// ===== Add to Cart function =====
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let existing = cart.find(item => item.name === name);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({name, price, qty: 1, img});
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
+  alert(`${name} - ₹${price} added to cart!`);
+}
+
+// ===== Initialize Cart Count on Page Load =====
+updateCartCount();
+</script>
+</body>
+</html>

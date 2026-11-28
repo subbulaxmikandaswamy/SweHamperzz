@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category - SweHamperzz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="logo..jpeg" alt="SweHamperzz Logo" class="w-10 h-10 object-contain">
+        <h1 class="text-2xl font-bold text-black cursor-pointer">SweHamperzz</h1>
+      </a>
+
+      <nav class="space-x-4 hidden md:flex items-center">
+        <a href="index.html" class="font-semibold text-pink-500">Home</a>
+        <a href="cart.html" class="font-semibold text-pink-500">Cart</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="cart.html" class="relative text-2xl">🛒
+          <span id="cart-count" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+        </a>
+        <a href="login.html" class="bg-pink-400 text-white px-4 py-2 rounded-xl">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex flex-1 gap-6 p-6">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="w-1/4 bg-white p-6 shadow-md rounded-xl">
+      <h2 class="text-2xl font-bold mb-6">Filters</h2>
+
+      <h3 class="text-lg font-semibold mb-3">Price</h3>
+      <ul class="space-y-3 mb-6">
+        <li><button onclick="filterByPrice('below500')" class="text-pink-500 hover:text-pink-700">Below ₹500</button></li>
+        <li><button onclick="filterByPrice('500to1000')" class="text-pink-500 hover:text-pink-700">₹500 - ₹1000</button></li>
+        <li><button onclick="filterByPrice('above1000')" class="text-pink-500 hover:text-pink-700">Above ₹1000</button></li>
+      </ul>
+
+      <button onclick="resetFilters()" class="bg-pink-500 text-white px-4 py-2 rounded-lg mb-8 hover:bg-pink-600">
+        Reset Filters
+      </button>
+
+      <h3 class="text-xl font-bold mb-4">Categories</h3>
+      <ul class="space-y-3">
+        <li><button onclick="changeCategory('unique-hampers')" class="hover:text-pink-500">Unique Hampers</button></li>
+        <li><button onclick="changeCategory('cakes')" class="hover:text-pink-500">Cakes</button></li>
+        <li><button onclick="changeCategory('desserts')" class="hover:text-pink-500">Desserts</button></li>
+        <li><button onclick="changeCategory('personalized-hamper')" class="hover:text-pink-500">Personalized Hampers</button></li>
+        <li><button onclick="changeCategory('flower-bouquets')" class="hover:text-pink-500">Flower Bouquets</button></li>
+        <li><button onclick="changeCategory('balloon-hampers')" class="hover:text-pink-500">Balloon Hampers</button></li>
+      </ul>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="w-3/4">
+      <h1 id="category-title" class="text-2xl font-bold mb-6">Products</h1>
+      <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white text-center py-6 mt-10">
+    <p>© 2026 SweHamperzz | Made with ❤️</p>
+  </footer>
+
+  <script>
+    const allProducts = {
+      "unique-hampers": [
+        {name:"Luxury Hamper", price:1299, img:"phone.jpeg"},
+        {name:"Remote Car Hamper", price:1699, img:"car.jpeg"},
+        {name:"Cupcake Hamper", price:1099, img:"cupcake.jpeg"}
+      ],
+      "cakes": [
+        {name:"Ribbon Cake", price:999, img:"livia.jpeg"},
+        {name:"Premium Tier Cake", price:4999, img:"tier.jpeg"},
+        {name:"Rose Cake", price:999, img:"rose.jpeg"}
+      ],
+      "desserts": [
+        {name:"Premium Chocolate Box", price:499, img:"choco.png"},
+        {name:"Assorted Brownie Box", price:899, img:"brownie.jpeg"}
+      ],
+      "personalized-hamper": [
+        {name:"Customized Gift Box", price:1499, img:"hamper.jpeg"},
+        {name:"Customized Shirt Box", price:999, img:"shirt.jpeg"}
+      ],
+      "flower-bouquets": [
+        {name:"Rose Bouquet", price:1299, img:"red.jpeg"},
+        {name:"Dairy Milk Bouquet", price:1499, img:"bouquet.webp"}
+      ],
+      "balloon-hampers": [
+        {name:"Balloon with Chocolate", price:1999, img:"ball.jpeg"},
+        {name:"Balloon with Gifts", price:1999, img:"balloon.jpeg"}
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let currentCategory = (params.get("type") || "unique-hampers").toLowerCase();
+
+    let currentProducts = allProducts[currentCategory] || [];
+    let displayedProducts = [...currentProducts];
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function formatCategoryTitle(category) {
+      return category
+        .split("-")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+
+    function updateCartCount() {
+      let totalQty = 0;
+      cart.forEach(item => {
+        totalQty += item.qty || 1;
+      });
+      document.getElementById("cart-count").textContent = totalQty;
+    }
+
+    function addToCart(index) {
+      const product = displayedProducts[index];
+      let existing = cart.find(item => item.name === product.name);
+
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(product.name + " added to cart!");
+    }
+
+    function showProducts(list) {
+      const container = document.getElementById("products-container");
+      const title = document.getElementById("category-title");
+
+      title.textContent = formatCategoryTitle(currentCategory);
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = "<p class='text-red-500 font-bold'>No products found in this filter.</p>";
+        return;
+      }
+
+      list.forEach((product, index) => {
+        container.innerHTML += `
+          <div class="bg-white p-4 rounded-xl shadow hover:scale-105 transition">
+            <div class="w-full aspect-square">
+              <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover rounded-lg">
+            </div>
+            <h3 class="font-semibold mt-2">${product.name}</h3>
+            <p class="font-bold">₹${product.price}</p>
+            <button onclick="addToCart(${index})"
+              class="mt-2 w-full bg-pink-400 text-white py-2 rounded hover:bg-pink-500">
+              Add to Cart
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function changeCategory(category) {
+      currentCategory = category;
+      currentProducts = allProducts[currentCategory] || [];
+      displayedProducts = [...currentProducts];
+      showProducts(displayedProducts);
+    }
+
+    function filterByPrice(range) {
+      if (range === "below500") {
+        displayedProducts = currentProducts.filter(product => product.price < 500);
+      } else if (range === "500to1000") {
+        displayedProducts = currentProducts.filter(product => product.price >= 500 && product.price <= 1000);
+      } else if (range === "above1000") {
+        displayedProducts = currentProducts.filter(product => product.price > 1000);
+      }
+
+      showProducts(displayedProducts);
+    }
+
+    function resetFilters() {
+      displayedProducts = [...currentProducts];
+      showProducts(displayedProducts);
+    }
+
+    showProducts(displayedProducts);
+    updateCartCount();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - SweHamperzz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 p-6">
+
+<header class="bg-white shadow-md sticky top-0 z-50 mb-6">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="logo..jpeg" alt="SweHamperzz Logo" class="w-10 h-10 object-contain">
+      <h1 class="text-2xl font-bold text-black cursor-pointer">SweHamperzz</h1>
+    </a>
+    <a href="cart.html" class="relative text-2xl">🛒
+      <span id="cart-count" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+    </a>
+  </div>
+</header>
+
+<h1 class="text-2xl font-bold mb-4">Payment</h1>
+
+<div class="flex flex-col md:flex-row gap-6">
+
+  <!-- LEFT: Order Summary -->
+  <div id="order-summary" class="bg-white p-6 rounded shadow w-full md:w-2/3 space-y-2"></div>
+
+  <!-- RIGHT: Payment Methods -->
+  <div class="bg-white p-6 rounded shadow w-full md:w-1/3">
+    <h2 class="text-xl font-bold mb-4">Choose Payment Method</h2>
+    <div class="space-y-3">
+      <label class="flex items-center gap-2">
+        <input type="radio" name="payment-method" value="Google Pay" checked>
+        <span>Google Pay / UPI</span>
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="payment-method" value="Cash on Delivery">
+        <span>Cash on Delivery (COD)</span>
+      </label>
+    </div>
+    <button id="confirm-payment" class="mt-6 bg-green-500 text-white px-6 py-2 rounded w-full">Confirm Payment</button>
+  </div>
+
+</div>
+
+<script>
+let currentOrder = JSON.parse(localStorage.getItem("currentOrder")) || {};
+let cart = currentOrder.cart || [];
+
+// Update navbar count
+function updateCartCount(){
+  let totalQty = 0;
+  cart.forEach(item => totalQty += item.qty || 1);
+  document.getElementById("cart-count").textContent = totalQty;
+}
+updateCartCount();
+
+// Display order summary
+function showOrderSummary(){
+  const summary = document.getElementById("order-summary");
+  if(cart.length === 0){
+    summary.innerHTML = "<p class='text-red-500 font-bold'>No items to pay for!</p>";
+    return;
+  }
+
+  let itemsHTML = cart.map(i => `${i.name} x${i.qty || 1} - ₹${i.price * (i.qty || 1)}`).join("<br>");
+  let total = cart.reduce((sum,i) => sum + i.price*(i.qty||1),0);
+
+  summary.innerHTML = `
+    <h2 class="text-xl font-bold mb-2">Order Summary</h2>
+    <p><strong>Name:</strong> ${currentOrder.name}</p>
+    <p><strong>Address:</strong> ${currentOrder.address}, ${currentOrder.city} - ${currentOrder.postal}</p>
+    <p><strong>Phone:</strong> ${currentOrder.phone}</p>
+    <p class="mt-2"><strong>Items:</strong><br>${itemsHTML}</p>
+    <p class="mt-2"><strong>Estimated Delivery:</strong> ${currentOrder.deliveryDays || '--'} days</p>
+    <p class="mt-2 font-bold text-lg">Total: ₹${total}</p>
+  `;
+}
+showOrderSummary();
+
+// Confirm payment
+document.getElementById("confirm-payment").addEventListener("click", ()=>{
+  if(cart.length === 0){
+    alert("Nothing to pay!");
+    return;
+  }
+
+  // Get selected payment method
+  const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+  currentOrder.paymentMethod = paymentMethod;
+
+  // Save order history
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  orders.push(currentOrder);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  // Clear cart
+  localStorage.removeItem("cart");
+  localStorage.removeItem("currentOrder");
+
+  alert(`Payment Successful! 🎉\nPayment Method: ${paymentMethod}`);
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SweHamperzz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 flex justify-center items-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm">
+    <h1 class="text-2xl font-bold mb-6 text-center">Login</h1>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label class="block font-semibold mb-1">Email</label>
+        <input type="email" id="email" class="w-full px-3 py-2 border rounded" required>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Password</label>
+        <input type="password" id="password" class="w-full px-3 py-2 border rounded" required>
+      </div>
+
+      <button type="submit" class="w-full bg-pink-400 text-white py-2 rounded hover:bg-pink-500">
+        Login
+      </button>
+    </form>
+
+    <p class="text-center mt-4 text-sm">
+      Don't have an account?
+      <a href="register.html" class="text-pink-500 font-semibold">Register</a>
+    </p>
+  </div>
+
+  <script>
+    // Add demo user only first time
+    if (!localStorage.getItem("users")) {
+      const demoUsers = [
+        { email: "test@example.com", password: "123456", name: "Test User" }
+      ];
+      localStorage.setItem("users", JSON.stringify(demoUsers));
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const emailInput = document.getElementById("email").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("password").value.trim();
+
+      if (!emailInput || !passwordInput) {
+        alert("❌ Please enter both email and password!");
+        return;
+      }
+
+      // Get latest users every time login is clicked
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+
+      const user = users.find(
+        u => u.email.toLowerCase() === emailInput && u.password === passwordInput
+      );
+
+      if (user) {
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        alert("🎉 Welcome back, " + user.name + "!");
+        window.location.href = "index.html";
+      } else {
+        alert("❌ Invalid email or password!");
+      }
+    });
+  </script>
+
+</body>
+</html>

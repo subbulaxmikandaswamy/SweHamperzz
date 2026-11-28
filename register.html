@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center h-screen bg-pink-100">
+
+<div class="bg-white p-6 rounded shadow w-80">
+  <h2 class="text-xl font-bold text-center mb-4">Register</h2>
+
+  <input id="name" placeholder="Name" class="w-full mb-2 p-2 border">
+  <input id="email" placeholder="Email" class="w-full mb-2 p-2 border">
+  <input id="password" type="password" placeholder="Password" class="w-full mb-2 p-2 border">
+
+  <button onclick="registerUser()" class="bg-pink-500 text-white w-full p-2 rounded">
+    Register
+  </button>
+</div>
+
+<script>
+function registerUser() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value.trim();
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const existingUser = users.find(u => u.email === email);
+  if (existingUser) {
+    alert("User already exists!");
+    return;
+  }
+
+  const newUser = { name, email, password };
+  users.push(newUser);
+
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Registration successful!");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
